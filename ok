@@ -1,0 +1,119 @@
+const express = require("express");
+const cors = require("cors");
+const bodyParser = require("body-parser");
+
+const app = express();
+const PORT = 5000;
+
+// Middleware
+app.use(cors());
+app.use(bodyParser.json());
+
+// Dummy data
+let users = [
+  { id: 1, name: "Vedant" },
+  { id: 2, name: "Rahul" }
+];
+
+// 🔹 Root Route
+app.get("/", (req, res) => {
+  res.send("API is running...");
+});
+
+// 🔹 GET API (Fetch all users)
+app.get("/api/users", (req, res) => {
+  res.json(users);
+});
+
+// 🔹 GET by ID
+app.get("/api/users/:id", (req, res) => {
+  const user = users.find(u => u.id === parseInt(req.params.id));
+  if (!user) return res.status(404).json({ message: "User not found" });
+  res.json(user);
+});
+
+// 🔹 POST API (Add new user)
+app.post("/api/users", (req, res) => {
+  const newUser = {
+    id: users.length + 1,
+    name: req.body.name
+  };
+  users.push(newUser);
+  res.status(201).json(newUser);
+});
+
+// 🔹 PUT API (Update user)
+app.put("/api/users/:id", (req, res) => {
+  const user = users.find(u => u.id === parseInt(req.params.id));
+  if (!user) return res.status(404).json({ message: "User not found" });
+
+  user.name = req.body.name;
+  res.json(user);
+});
+
+// 🔹 DELETE API
+app.delete("/api/users/:id", (req, res) => {
+  users = users.filter(u => u.id !== parseInt(req.params.id));
+  res.json({ message: "User deleted" });
+});
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
+
+
+const express = require("express");
+
+const app = express();
+const PORT = 5000;
+
+app.use(express.json());
+
+// Dummy data
+let data = [
+  { id: 1, name: "Item 1" },
+  { id: 2, name: "Item 2" }
+];
+
+// ✅ GET API
+app.get("/api/items", (req, res) => {
+  res.json(data);
+});
+
+// ✅ GET by ID
+app.get("/api/items/:id", (req, res) => {
+  const item = data.find(d => d.id === parseInt(req.params.id));
+  if (!item) return res.status(404).json({ message: "Not found" });
+  res.json(item);
+});
+
+// ✅ POST API
+app.post("/api/items", (req, res) => {
+  const newItem = {
+    id: data.length + 1,
+    name: req.body.name
+  };
+  data.push(newItem);
+  res.status(201).json(newItem);
+});
+
+// ✅ PUT API
+app.put("/api/items/:id", (req, res) => {
+  const item = data.find(d => d.id === parseInt(req.params.id));
+  if (!item) return res.status(404).json({ message: "Not found" });
+
+  item.name = req.body.name;
+  res.json(item);
+});
+
+// ✅ DELETE API
+app.delete("/api/items/:id", (req, res) => {
+  data = data.filter(d => d.id !== parseInt(req.params.id));
+  res.json({ message: "Deleted successfully" });
+});
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
